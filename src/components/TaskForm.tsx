@@ -5,17 +5,18 @@ import type { CreateTaskInput } from '../hooks/useTasks';
 
 interface TaskFormProps {
   task?: Task;
+  defaultStatus?: Status;
   onSubmit: (input: CreateTaskInput) => void;
   onCancel: () => void;
 }
 
 const CATEGORIES = ['仕事', '個人', '買い物', '勉強', 'その他'];
 
-export function TaskForm({ task, onSubmit, onCancel }: TaskFormProps) {
+export function TaskForm({ task, defaultStatus, onSubmit, onCancel }: TaskFormProps) {
   const [title, setTitle] = useState(task?.title ?? '');
   const [description, setDescription] = useState(task?.description ?? '');
   const [priority, setPriority] = useState<Priority>(task?.priority ?? 'medium');
-  const [status, setStatus] = useState<Status>(task?.status ?? 'todo');
+  const [status, setStatus] = useState<Status>(task?.status ?? defaultStatus ?? 'todo');
   const [category, setCategory] = useState(task?.category ?? 'その他');
   const [project, setProject] = useState<Project>(task?.project ?? null);
   const [assignee, setAssignee] = useState<TeamMember>(task?.assignee ?? null);
