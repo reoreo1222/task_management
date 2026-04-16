@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { Task, Priority, Status } from '../types/task';
+import type { Task, Priority, Status, Project } from '../types/task';
 
 const STORAGE_KEY = 'task_management_tasks';
 
@@ -26,6 +26,7 @@ export interface CreateTaskInput {
   priority: Priority;
   status: Status;
   category: string;
+  project: Project;
   dueDate: string | null;
 }
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import type { Task, Priority, Status } from '../types/task';
+import type { Task, Priority, Status, Project } from '../types/task';
+import { PROJECTS } from '../types/task';
 import type { CreateTaskInput } from '../hooks/useTasks';
 
 interface TaskFormProps {
@@ -16,6 +17,7 @@ export function TaskForm({ task, onSubmit, onCancel }: TaskFormProps) {
   const [priority, setPriority] = useState<Priority>(task?.priority ?? 'medium');
   const [status, setStatus] = useState<Status>(task?.status ?? 'todo');
   const [category, setCategory] = useState(task?.category ?? 'その他');
+  const [project, setProject] = useState<Project>(task?.project ?? null);
   const [dueDate, setDueDate] = useState(task?.dueDate?.slice(0, 10) ?? '');
 
   useEffect(() => {
@@ -25,6 +27,7 @@ export function TaskForm({ task, onSubmit, onCancel }: TaskFormProps) {
       setPriority(task.priority);
       setStatus(task.status);
       setCategory(task.category);
+      setProject(task.project ?? null);
       setDueDate(task.dueDate?.slice(0, 10) ?? '');
     }
   }, [task]);
@@ -38,6 +41,7 @@ export function TaskForm({ task, onSubmit, onCancel }: TaskFormProps) {
       priority,
       status,
       category,
+      project,
       dueDate: dueDate ? new Date(dueDate).toISOString() : null,
     });
   }
@@ -67,6 +71,38 @@ export function TaskForm({ task, onSubmit, onCancel }: TaskFormProps) {
           rows={3}
           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
         />
+      </div>
+
+      {/* Project */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-2">プロジェクト</label>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setProject(null)}
+            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+              project === null
+                ? 'bg-gray-700 text-white border-gray-700'
+                : 'border-gray-300 text-gray-500 hover:bg-gray-50'
+            }`}
+          >
+            なし
+          </button>
+          {PROJECTS.map(p => (
+            <button
+              type="button"
+              key={p}
+              onClick={() => setProject(p)}
+              className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+                project === p
+                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              {p}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">

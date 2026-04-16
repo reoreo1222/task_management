@@ -13,6 +13,7 @@ const DEFAULT_FILTER: TaskFilter = {
   status: 'all',
   priority: 'all',
   category: 'all',
+  project: 'all',
 };
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
       if (filter.status !== 'all' && t.status !== filter.status) return false;
       if (filter.priority !== 'all' && t.priority !== filter.priority) return false;
       if (filter.category !== 'all' && t.category !== filter.category) return false;
+      if (filter.project !== 'all' && t.project !== filter.project) return false;
       return true;
     });
   }, [tasks, filter]);

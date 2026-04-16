@@ -1,4 +1,5 @@
-import type { TaskFilter, Priority, Status } from '../types/task';
+import type { TaskFilter, Priority, Status, Project } from '../types/task';
+import { PROJECTS } from '../types/task';
 
 interface TaskFiltersProps {
   filter: TaskFilter;
@@ -21,6 +22,44 @@ export function TaskFilters({ filter, onChange, categories }: TaskFiltersProps) 
         className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
 
+      {/* Project filter */}
+      <div className="flex flex-wrap gap-2">
+        <button
+          onClick={() => update({ project: 'all' })}
+          className={`text-xs px-3 py-1 rounded-full border transition-colors ${
+            filter.project === 'all'
+              ? 'bg-indigo-600 text-white border-indigo-600'
+              : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+          }`}
+        >
+          全PJ
+        </button>
+        <button
+          onClick={() => update({ project: null })}
+          className={`text-xs px-3 py-1 rounded-full border transition-colors ${
+            filter.project === null
+              ? 'bg-gray-600 text-white border-gray-600'
+              : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+          }`}
+        >
+          なし
+        </button>
+        {PROJECTS.map(p => (
+          <button
+            key={p}
+            onClick={() => update({ project: p as Project })}
+            className={`text-xs px-3 py-1 rounded-full border transition-colors ${
+              filter.project === p
+                ? 'bg-indigo-600 text-white border-indigo-600'
+                : 'border-gray-300 text-gray-600 hover:bg-gray-50'
+            }`}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+
+      {/* Status filter */}
       <div className="flex flex-wrap gap-2">
         {(['all', 'todo', 'in_progress', 'done'] as const).map(s => (
           <button
@@ -37,6 +76,7 @@ export function TaskFilters({ filter, onChange, categories }: TaskFiltersProps) 
         ))}
       </div>
 
+      {/* Priority filter */}
       <div className="flex flex-wrap gap-2">
         {(['all', 'high', 'medium', 'low'] as const).map(p => (
           <button
@@ -53,6 +93,7 @@ export function TaskFilters({ filter, onChange, categories }: TaskFiltersProps) 
         ))}
       </div>
 
+      {/* Category filter */}
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => update({ category: 'all' })}

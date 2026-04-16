@@ -1,6 +1,9 @@
 export type Priority = 'high' | 'medium' | 'low';
 export type Status = 'todo' | 'in_progress' | 'done';
 
+export const PROJECTS = ['正翔会', 'SAI', '日本投資助言', '防衛省', '薬科GPT', '情シス'] as const;
+export type Project = typeof PROJECTS[number] | null;
+
 export interface Task {
   id: string;
   title: string;
@@ -8,6 +11,7 @@ export interface Task {
   priority: Priority;
   status: Status;
   category: string;
+  project: Project;
   dueDate: string | null; // ISO date string
   createdAt: string;
   updatedAt: string;
@@ -18,4 +22,5 @@ export interface TaskFilter {
   status: Status | 'all';
   priority: Priority | 'all';
   category: string | 'all';
+  project: Project | 'all';
 }
