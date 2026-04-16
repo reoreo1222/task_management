@@ -88,6 +88,11 @@ export function TaskCard({ task, onEdit, onDelete, onToggleStatus }: TaskCardPro
       )}
 
       <div className="flex flex-wrap gap-1.5 items-center mt-1">
+        {task.assignee && (
+          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-teal-100 text-teal-700">
+            👤 {task.assignee}
+          </span>
+        )}
         {task.project && (
           <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-indigo-100 text-indigo-700">
             {task.project}
